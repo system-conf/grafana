@@ -48,16 +48,12 @@ test.describe('dashboard_edit journey tracking', { tag: ['@journey-tracking'] },
     await page.waitForLoadState('networkidle');
 
     // Click the edit button - this fires dashboards_edit_button_clicked which starts the journey
-    await dashboardPage
-      .getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.editButton)
-      .click();
+    await dashboardPage.getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.editButton).click();
 
     await journeyRecorder.waitForJourneyStart('dashboard_edit');
 
     // Make a trivial change: open settings and modify the dashboard title
-    await dashboardPage
-      .getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.settingsButton)
-      .click();
+    await dashboardPage.getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.settingsButton).click();
 
     const titleInput = page.getByLabel('Title');
     if (await titleInput.isVisible({ timeout: 3000 }).catch(() => false)) {
@@ -70,14 +66,10 @@ test.describe('dashboard_edit journey tracking', { tag: ['@journey-tracking'] },
     }
 
     // Save the dashboard - this fires grafana_dashboard_saved which ends the journey
-    await dashboardPage
-      .getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.saveButton)
-      .click();
+    await dashboardPage.getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.saveButton).click();
 
     // Confirm save in the drawer
-    await dashboardPage
-      .getByGrafanaSelector(selectors.components.Drawer.DashboardSaveDrawer.saveButton)
-      .click();
+    await dashboardPage.getByGrafanaSelector(selectors.components.Drawer.DashboardSaveDrawer.saveButton).click();
 
     // Wait for the save confirmation toast
     const toast = page.getByRole('status', { name: 'Dashboard saved' });
@@ -101,9 +93,7 @@ test.describe('dashboard_edit journey tracking', { tag: ['@journey-tracking'] },
     await page.waitForLoadState('networkidle');
 
     // Click edit button to enter edit mode
-    await dashboardPage
-      .getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.editButton)
-      .click();
+    await dashboardPage.getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.editButton).click();
 
     await journeyRecorder.waitForJourneyStart('dashboard_edit');
 
@@ -133,9 +123,7 @@ test.describe('dashboard_edit journey tracking', { tag: ['@journey-tracking'] },
     // Click the "Exit edit" button. Because the dashboard has an actual save change
     // (new panel), a confirmation dialog appears and clicking Discard fires
     // dashboards_edit_discarded which ends the journey.
-    await dashboardPage
-      .getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.exitButton)
-      .click();
+    await dashboardPage.getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.exitButton).click();
 
     // Confirm discard in the confirmation dialog
     const discardButton = page.getByRole('button', { name: /discard/i });
@@ -168,16 +156,12 @@ test.describe('dashboard_edit journey tracking', { tag: ['@journey-tracking'] },
     await page.waitForLoadState('networkidle');
 
     // Enter edit mode on existing dashboard
-    await dashboardPage
-      .getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.editButton)
-      .click();
+    await dashboardPage.getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.editButton).click();
 
     await journeyRecorder.waitForJourneyStart('dashboard_edit');
 
     // Save as new dashboard - this fires grafana_dashboard_created
-    await dashboardPage
-      .getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.saveButton)
-      .click();
+    await dashboardPage.getByGrafanaSelector(selectors.components.NavToolbar.editDashboard.saveButton).click();
 
     // Click "Save As" in the save drawer to create a new dashboard
     const saveAsButton = page.getByTestId(selectors.components.Drawer.DashboardSaveDrawer.saveAsButton);
